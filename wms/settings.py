@@ -37,6 +37,20 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    #applications
+    'wmsapps.accounts',
+    'wmsapps.catalog',
+    'wmsapps.warehouses',
+    'wmsapps.suppliers',
+    'wmsapps.procurement',
+    'wmsapps.receiving',
+    'wmsapps.invetory',
+    'wmsapps.issuing',
+    'wmsapps.transfers',
+    'wmsapps.stocktaking',
+    'wmsapps.reporting',
+    'wmsapps.audit',
 ]
 
 MIDDLEWARE = [
@@ -74,10 +88,19 @@ WSGI_APPLICATION = 'wms.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'warehouse',
+        'USER': 'dev-wms',
+        'PASSWORD': 'warehouse@2026',
+        'HOST': 'localhost',
+        'PORT': '3306',
+        'OPTIONS': {
+          'charset': 'utf8mb4'
+        }
     }
 }
+
+# mysql -u dev-wms -p -h 127.0.0.1 warehouse
 
 
 # Password validation
@@ -125,3 +148,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+AUTH_USER_MODEL = 'accounts.User'

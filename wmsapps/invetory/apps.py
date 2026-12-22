@@ -2,4 +2,4 @@ from django.apps import AppConfig
 
 
 class InvetoryConfig(AppConfig):
-    name = 'invetory'
+    name = 'wmsapps.invetory'

@@ -2,4 +2,4 @@ from django.apps import AppConfig
 
 
 class StocktakingConfig(AppConfig):
-    name = 'stocktaking'
+    name = 'wmsapps.stocktaking'

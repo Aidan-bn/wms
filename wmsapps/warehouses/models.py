@@ -13,7 +13,7 @@ class Warehouse(models.Model):
     return self.name
 
 class StorageLocation(models.Model):
-  Warehouse = models.ForeignKey(Warehouse, on_delete=models.PROTECT, related_name="locations")
+  warehouse = models.ForeignKey(Warehouse, on_delete=models.PROTECT, related_name="locations")
   code = models.CharField(max_length=30)
   name = models.CharField(max_length=100)
   description = models.TextField(blank=True)
@@ -22,9 +22,10 @@ class StorageLocation(models.Model):
   class Meta:
     constraints = [
       models.UniqueConstraint(
-        fields=["warehose", "code"],
+        fields=["warehouse", "code"],
         name="unique_location_per_warehouse"
       )
     ]
   def __str__(self):
-    return f"{self.Warehouse.code} - {self.code}"
+    return f"{self.warehouse.code} - {self.code}"
+  
