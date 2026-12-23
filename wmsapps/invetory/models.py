@@ -2,6 +2,8 @@ from django.db import models
 from django.db.models import Q 
 
 # Create your models here.
+# Stock balances and stock movements.
+
 class StockBalance(models.Model):
   product = models.ForeignKey('catalog.Product', on_delete=models.PROTECT, related_name='stock_balances')
   warehouse = models.ForeignKey('warehouses.Warehouse', on_delete=models.PROTECT)
