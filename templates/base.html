@@ -1,16 +1,16 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <link rel="stylesheet" href="{% static 'styles/styles.css' %}" >
+  <title>wms-app</title>
 </head>
-<body>
-  {% block title %}
-    Warehouse Management System
-  {% endblock %}
-  <h1>Welcome to the WMS site</h1>
-  {% block footer %}
-  {% endblock%}
-</body>
+  <body>
+
+    {% block content %}
+    {% endblock %}
+
+  </body>
 </html>

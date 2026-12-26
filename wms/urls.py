@@ -17,9 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 
-from wmsapps.home import views
-
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home)
+    path('', include('wmsapps.home.urls')),
+    path('login/', include('wmsapps.accounts.urls')),
+    path('dashboard/', include('wmsapps.reporting.urls')),
+    path('invetory/', include('wmsapps.invetory.urls')),
+    path('orders/', include('wmsapps.procurement.urls')),
+    path('shipment/', include('wmsapps.transfers.urls')),
 ]

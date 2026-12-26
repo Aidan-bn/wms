@@ -1,0 +1,86 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url('../imgs/img1.jpg');
+  background-color: rgb(241, 241, 233);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+nav {
+  /* position: fixed; */
+  height: 100dvh;
+  width: 20vw;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; */
+  padding: 1.3rem 1rem;
+  /* margin-top: 0.5rem; */
+  background-color: rgba(238, 234, 234, 0.65);
+}
+
+.nav-menu{
+  margin-top: 1rem;
+}
+
+menu > li{
+  display: flex;
+  flex-direction: column;
+}
+
+li {
+  list-style: none;
+  margin-bottom: 5px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+}
+
+.front-btn {
+  margin-top: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.front-btn > a{
+  margin: 1.2rem 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  font-size: 1rem;
+  border-radius: 4px;
+  gap: 1rem;
+}
+
+.btn-browse {
+  background-color: chocolate;
+  color: #f2f2f2;
+}
+
+.btn-login {
+  background-color: #f2f2f2;
+  color: chocolate;
+}
+
+.btn-login:hover, .btn-browse:hover {
+  background-color: #0a0a0a;
+  cursor: pointer;
+}
+
+ /* core login-page */
+.main-login{
+  display: flex;
+}
