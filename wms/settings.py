@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     #applications
+    'wmsapps.home',
     'wmsapps.accounts',
     'wmsapps.catalog',
     'wmsapps.warehouses',
