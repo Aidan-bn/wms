@@ -10,11 +10,11 @@
   <body>
 
     <div class="main-login">
-      <aside>
+      <aside class="aside-nav">
         {% block nav %}
           <nav>
-            <div>
-              <img src="" alt="Logo">
+            <div class="nav-list">
+              <img src="" alt="Logo" class="img-logo" />
               <menu class="nav-menu">
                 <li><a href="{% url 'home' %}">Home</a></li>
                 <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
@@ -24,17 +24,27 @@
                 <li><a href="{% url 'report' %}">Report</a></li>
               </menu>
             </div>
-            <div>
-              <p>
-                User
-              </p>
+            <div class="div-user">
+              <img src="../static/imgs/rynn.jpg" alt="User" class="img-user" />
+              User
             </div>
           </nav>
         {% endblock %}
       </aside>
-      <aside>
-        {% block content %}
-        {% endblock %}
+      <aside class="aside-content">
+        <div class="aside-header">
+          {% block title %}
+          {% endblock %}
+          {% block search %}
+            <div class="div-user">
+              <img src="../static/imgs/rynn.jpg" alt="User" class="img-user" />
+            </div>
+          {% endblock %}
+        </div>
+        <div>
+          {% block content %}
+          {% endblock %}
+        </div>
       </aside>
     </div>
 

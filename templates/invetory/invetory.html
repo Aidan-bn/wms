@@ -1,5 +1,20 @@
 {% extends 'core.html' %}
 
-{% block content %}
+{% block title %}
   <h1>Invetory</h1>
+{% endblock %}
+{% block search %}
+  <div class="div-search">
+    <form action="">
+      <input type="text" name="search" placeholder="Search .." />
+    </form>
+    <div class="div-user">
+      <img src="../static/imgs/rynn.jpg" alt="User" class="img-user" />
+    </div>
+  </div>
+  
+{% endblock %}
+
+{% block content %}
+  <h1>Main Page Invetory</h1>
 {% endblock %}

@@ -1,4 +1,5 @@
 from django.db import models
+from django import forms
 
 # Create your models here.
 class Warehouse(models.Model):
@@ -28,4 +29,7 @@ class StorageLocation(models.Model):
     ]
   def __str__(self):
     return f"{self.warehouse.code} - {self.code}"
+
+class SearchForm(models.Model):
+  subject = forms.CharField(max_length=50)
   

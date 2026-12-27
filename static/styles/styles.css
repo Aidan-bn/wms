@@ -5,7 +5,7 @@
 }
 
 body {
-  background-image: url('../imgs/img1.jpg');
+  background-image: url("../imgs/img1.jpg");
   background-color: rgb(241, 241, 233);
   background-position: center;
   background-repeat: no-repeat;
@@ -20,21 +20,22 @@ a {
 nav {
   /* position: fixed; */
   height: 100dvh;
-  width: 20vw;
+  width: 13vw;
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
+  justify-content: space-between;
   padding: 1.3rem 1rem;
   /* margin-top: 0.5rem; */
   background-color: rgba(238, 234, 234, 0.65);
 }
 
-.nav-menu{
+.nav-menu {
   margin-top: 1rem;
 }
 
-menu > li{
+menu > li {
   display: flex;
+  padding: 0.3rem;
   flex-direction: column;
 }
 
@@ -56,7 +57,7 @@ main {
   margin-bottom: 0.5rem;
 }
 
-.front-btn > a{
+.front-btn > a {
   margin: 1.2rem 0.5rem;
   padding: 0.5rem 1rem;
   border: 0;
@@ -75,12 +76,52 @@ main {
   color: chocolate;
 }
 
-.btn-login:hover, .btn-browse:hover {
+.btn-login:hover,
+.btn-browse:hover {
   background-color: #0a0a0a;
   cursor: pointer;
 }
 
- /* core login-page */
-.main-login{
+.div-user {
   display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.img-user {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #d2691e;
+  padding: 3px;
+}
+
+/* core login-page */
+.main-login {
+  display: flex;
+}
+
+.aside-content {
+  margin-left: 10px;
+  width: 100%;
+}
+
+.aside-header {
+  background-color: #f2f2f2c9;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.div-search{
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+form > input {
+  outline: none;
+  padding: 4px;
+  border: none;
 }
