@@ -16,6 +16,50 @@
 {% endblock %}
 
 {% block content %}
-  <h1>Main Page Invetory</h1>
-  <a href="{% url 'stockmovement' %}">Stock Movement</a>
+  <div class="main-div-desc">
+    <h1>Main Page Invetory</h1>
+    <div class="main-div-action">
+      <form action="">
+        <button>Search</button>
+      </form>
+     <a href="{% url 'stockmovement' %}">Stock Movement</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Warehouse</th>
+        <th>Location</th>
+        <th>Quantity</th>
+        <th>Last Updated</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in stock %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.warehouse.name }}</td>
+          <td>{{ item.location.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.updated_at }}</td>
+          <td class="btn-status">
+            {% if item.quantity <= 0 %}
+              <button class="no-stock">No Stock</button>
+              {% elif item.quantity < 10 %}
+              <button class="low-stock">Low Stock</button>
+              {% else %}
+              <button class="satisfactory-stock">Satisfactory</button>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+          <tr>
+            <td>No stock record is available</td>
+          </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 {% endblock %}
