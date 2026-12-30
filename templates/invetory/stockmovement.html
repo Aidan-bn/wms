@@ -1,0 +1,41 @@
+{% extends 'core.html' %}
+
+{% block title %}
+  <h1>Invetory</h1>
+{% endblock %}
+{% block search %}
+  <div class="div-search">
+    <form action="">
+      <input type="text" name="search" placeholder="Search .." />
+    </form>
+    <div class="div-user">
+      <img src="../static/imgs/rynn.jpg" alt="User" class="img-user" />
+    </div>
+  </div>
+  
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h1>Move a Stock</h1>
+  <form action="{% url 'stockmovement' %}" method="post"  >
+    <div class="form-stockmovement">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group {% if field.name == 'notes' %}full-width{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+
+          {% if field.error %}
+            <div class="error">
+              {{ field.errors }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button class="submit-button">Submit Movement</button>
+    </div>
+  </form>
+</div>
+  
+{% endblock %}
